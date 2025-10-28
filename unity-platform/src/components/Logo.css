@@ -1,0 +1,186 @@
+/* src/components/Logo.css */
+.logo-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.logo-container:hover {
+  transform: translateY(-2px);
+}
+
+.logo-circle {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #00A896 0%, #2D5BFF 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 168, 150, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.logo-circle::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+}
+
+.logo-container:hover .logo-circle::before {
+  transform: rotate(45deg) translate(50%, 50%);
+}
+
+.logo-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  line-height: 1;
+  z-index: 2;
+  position: relative;
+  text-align: center;
+}
+
+.logo-name {
+  font-size: 0.75rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.logo-tagline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.platform-name {
+  font-size: 1.1rem;
+  color: white;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.header.scrolled .platform-name {
+  color: var(--text-dark);
+}
+
+.platform-desc {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.header.scrolled .platform-desc {
+  color: var(--text-light);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .logo-circle {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .logo-name {
+    font-size: 0.7rem;
+  }
+  
+  .platform-name {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-container {
+    gap: 0.75rem;
+  }
+  
+  .logo-circle {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .logo-name {
+    font-size: 0.65rem;
+    letter-spacing: 0.6px;
+  }
+  
+  .platform-name {
+    font-size: 0.9rem;
+  }
+  
+  .platform-desc {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-tagline {
+    display: none;
+  }
+  
+  .logo-circle {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .logo-name {
+    font-size: 0.6rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Mobile Nav Logo */
+.mobile-nav-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mobile-nav-header .logo-container {
+  flex-direction: column;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.mobile-nav-header .logo-tagline {
+  display: flex;
+  align-items: center;
+}
+
+.mobile-nav-header .platform-name {
+  font-size: 1.2rem;
+  color: white;
+}
+
+.mobile-nav-header .platform-desc {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+}
